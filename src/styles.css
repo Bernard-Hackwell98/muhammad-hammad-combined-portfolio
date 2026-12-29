@@ -1,0 +1,261 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — dark-first cybersecurity & Agentic AI aesthetic.
+ * Accent: electric cyan & emerald green with violet secondary.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-violet: var(--violet);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.145 0.012 260);
+  --foreground: oklch(0.965 0.005 250);
+  --surface: oklch(0.185 0.014 262);
+  --surface-raised: oklch(0.215 0.016 262);
+  --card: oklch(0.185 0.014 262);
+  --card-foreground: oklch(0.965 0.005 250);
+  --popover: oklch(0.185 0.014 262);
+  --popover-foreground: oklch(0.965 0.005 250);
+  --primary: oklch(0.82 0.135 205);
+  --primary-foreground: oklch(0.16 0.02 250);
+  --secondary: oklch(0.24 0.018 262);
+  --secondary-foreground: oklch(0.965 0.005 250);
+  --muted: oklch(0.24 0.018 262);
+  --muted-foreground: oklch(0.735 0.017 258);
+  --accent: oklch(0.82 0.135 205);
+  --accent-foreground: oklch(0.16 0.02 250);
+  --violet: oklch(0.7 0.16 295);
+  --destructive: oklch(0.62 0.21 25);
+  --destructive-foreground: oklch(0.98 0.003 250);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.82 0.135 205);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: oklch(0.82 0.135 205 / 30%);
+  }
+}
+
+@keyframes hacker-float-3d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(10px, -12px, 18px) scale(1.02) rotate(0.6deg);
+  }
+  50% {
+    transform: translate3d(-6px, -18px, 24px) scale(1.03) rotate(-0.5deg);
+  }
+  75% {
+    transform: translate3d(-12px, -6px, 12px) scale(1.01) rotate(0.4deg);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-tag {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--color-foreground) 15%,
+      var(--color-primary) 58%,
+      var(--color-violet) 95%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 0 1px var(--color-border);
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .glow-ring:hover {
+    box-shadow:
+      0 0 0 1px oklch(0.82 0.135 205 / 45%),
+      0 12px 36px -12px oklch(0.82 0.135 205 / 22%);
+  }
+
+  .hacker-float-3d {
+    animation: hacker-float-3d 18s ease-in-out infinite;
+  }
+
+  .cyber-grid-overlay {
+    background-image:
+      linear-gradient(to right, oklch(0.82 0.135 205 / 9%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.82 0.135 205 / 9%) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 28s linear infinite;
+  }
+
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-float-tag {
+    animation: float-tag 4.5s ease-in-out infinite;
+  }
+
+  .animate-orbit-slow {
+    animation: orbit-spin 32s linear infinite;
+  }
+
+  .animate-blink-cursor {
+    animation: blink-cursor 1s steps(2) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hacker-float-3d,
+  .ticker-track,
+  .animate-float-tag,
+  .animate-orbit-slow,
+  .animate-blink-cursor {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
